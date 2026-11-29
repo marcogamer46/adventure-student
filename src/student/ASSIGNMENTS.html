@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Level Work Assignment</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #1a1a1a; line-height: 1.5; }
+  h1 { font-size: 22px; margin: 0 0 4px 0; color: #0f3d5c; }
+  h2 { font-size: 15px; margin: 18px 0 6px 0; color: #0f3d5c; border-bottom: 2px solid #d9e6f0; padding-bottom: 3px; }
+  .subtitle { font-size: 12px; color: #5a6b7a; margin-bottom: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 6px; }
+  th { background: #0f3d5c; color: #fff; text-align: left; padding: 6px 8px; }
+  td { border-bottom: 1px solid #d5dde3; padding: 6px 8px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f2f6f9; }
+  .note { background: #eef4f8; border-left: 4px solid #0f3d5c; padding: 8px 12px; font-size: 12px; margin: 12px 0; }
+  .warn { background: #fdf1e3; border-left: 4px solid #c67a2e; padding: 8px 12px; font-size: 12px; margin: 12px 0; }
+  ul { font-size: 12px; margin: 4px 0 4px 0; }
+  code { background: #eef1f4; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+  .footer { margin-top: 20px; font-size: 10px; color: #8a99a8; border-top: 1px solid #d5dde3; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+  <h1>Level Work Assignment</h1>
+  <div class="subtitle">Adventure-Student &middot; <code>src/student</code> &middot; November 2026</div>
+
+  <p style="font-size:12px;">The level system lives in <code>src/student/</code>. It is built by a terrain generator, assembled by a level generator, populated with entities, and solved by a controller. The work is split below so each member owns one coherent slice with minimal overlap.</p>
+
+  <h2>Team assignments</h2>
+  <table>
+    <tr>
+      <th style="width:15%;">Member</th>
+      <th style="width:27%;">File(s)</th>
+      <th>Scope</th>
+    </tr>
+    <tr>
+      <td><strong>Gonzaga</strong></td>
+      <td><code>terrain_generator.py</code></td>
+      <td>Actual terrain layouts — straight, bent, and branching-tree paths. Heart of every level; all other modules build on this.</td>
+    </tr>
+    <tr>
+      <td><strong>Rafak</strong></td>
+      <td><code>level_generator.py</code></td>
+      <td>Wraps the terrain: picks start/exit, places artifacts and enemies within route bounds. Depends on Gonzaga's terrain contract.</td>
+    </tr>
+    <tr>
+      <td><strong>Oepena</strong></td>
+      <td><code>enemy.py</code> + <code>artifact.py</code></td>
+      <td>The entities that populate levels. Thin data wrappers — the real work is matching the canonical API contracts.</td>
+    </tr>
+    <tr>
+      <td><strong>Batoy</strong></td>
+      <td><code>controller.py</code></td>
+      <td>The solver/AI — Dijkstra-based pathing with patrol timing and ENGAGE logic. Hardest logic; independent of terrain/entity work.</td>
+    </tr>
+    <tr>
+      <td><strong>Sanchez</strong></td>
+      <td><code>character.py</code></td>
+      <td>Player identity. Mostly complete already (thin wrapper on <code>CharacterDefinition</code>) — a light slice, or shift to integration/testing.</td>
+    </tr>
+  </table>
+
+  <h2>Dependency order</h2>
+  <ul>
+    <li>1. <strong>Gonzaga</strong> (terrain) &rarr; 2. <strong>Rafak</strong> (level assembly) &rarr; entities placed by Rafak.</li>
+    <li><strong>Batoy</strong> and <strong>Sanchez</strong> are standalone — can work in parallel with the above.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Status check:</strong> <code>level_generator.py</code> and <code>terrain_generator.py</code> still carry <code>TODO</code> stubs being filled. <code>enemy.py</code>, <code>artifact.py</code>, and <code>character.py</code> are already functional. So the heaviest coding load is on Gonzaga and Rafak, with Batoy on the clever logic.
+  </div>
+
+  <div class="warn">
+    <strong>Important:</strong> <code>__init__.py</code> requires keeping the public <code>src.api</code> contracts intact. Anyone changing the generators must not alter the API signatures, or it will break the other members' work. Confirm the contracts before committing.
+  </div>
+
+  <div class="footer">Generated for team planning &middot; Adventure-Student project &middot; src/student</div>
+
+</body>
+</html>
